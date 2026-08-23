@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>امتحان التربية الإسلامية</title>
+<style>
+:root{--blue:#2563eb;--bg:#f5f7fb;--text:#172033}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--text)}
+header{background:var(--blue);color:#fff;padding:18px;text-align:center}
+main{max-width:720px;margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+.progress{height:8px;background:#dbe4f5;border-radius:20px;overflow:hidden;flex:1}
+.bar{height:100%;background:var(--blue);width:0;transition:.2s}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 5px 20px #0001;margin-top:12px}
+.q{font-size:21px;line-height:1.8;font-weight:700;margin:10px 0 22px}
+.opt{display:block;border:2px solid #e5e7eb;border-radius:14px;padding:15px;margin:11px 0;font-size:18px;cursor:pointer;transition:.15s}
+.opt.selected{border-color:var(--blue);background:#eff6ff}
+.opt input{display:none}
+.actions{display:flex;gap:10px;margin-top:18px}
+button{border:0;border-radius:13px;padding:14px 18px;font-size:17px;font-weight:700;cursor:pointer}
+.next{background:var(--blue);color:#fff;flex:1} .back{background:#e5e7eb}
+.result{display:none;text-align:center}
+.score{font-size:48px;color:var(--blue);font-weight:800}
+.review{text-align:right;margin-top:18px}
+.good{color:#15803d;margin:7px 0} .bad{color:#dc2626;margin:7px 0}
+</style>
+</head>
+<body>
+<header><h2>📚 امتحان التربية الإسلامية</h2><div>40 سؤال • اختيار من متعدد</div></header>
+<main>
+<div id="start" class="card" style="text-align:center">
+<h2>جاهز؟</h2><p>الامتحان سيبدأ مباشرة. اختر إجابة واحدة ثم اضغط «التالي».</p>
+<button class="next" onclick="start()">ابدأ الامتحان</button>
+</div>
+<div id="exam" style="display:none">
+<div class="top"><b id="count"></b><div class="progress"><div class="bar" id="bar"></div></div></div>
+<div class="card">
+<div class="q" id="question"></div><div id="options"></div>
+<div class="actions"><button class="back" onclick="prev()">السابق</button><button class="next" id="next" onclick="next()">التالي</button></div>
+</div>
+</div>
+<div id="result" class="card result"></div>
+</main>
+<script>
+const D=[{"q": "العمل الذي قام به النبي بعد الهجرة والذي يدل على إدراك النبي بأهمية الاقتصاد في بناء المجتمع هو:", "a": ["المؤاخاة بين المهاجرين والأنصار", "وضع وثيقة المدينة المنورة", "إنشاء سوق المدينة", "بناء المسجد النبوي"], "c": 2}, {"q": "السورة التي تسمى بالزهراء هي:", "a": ["آل عمران", "الكهف", "النور", "الحج"], "c": 0}, {"q": "حكم الأمر بالمعروف والنهي عن المنكر:", "a": ["فرض عين", "فرض كفاية", "مستحب", "مندوب"], "c": 1}, {"q": "من الشروط الواجب توفرها في المؤمن ليأمر بالمعروف وينهى عن المنكر:", "a": ["العلم", "الأسلوب اللطيف الذي يبشر الناس ولا ينفرهم", "المهارة في إيصال الرسالة على نحو يعكس صورة الإسلام المشرقة", "جميع ما ذكر"], "c": 3}, {"q": "كان الصحابي النعمان بن بشير الأنصاري قاضيا على:", "a": ["الكوفة", "البصرة", "دمشق", "حمص"], "c": 0}, {"q": "أعمال الإنسان التي يكون مترددا بين حلها وحرمتها هي:", "a": ["الحلال الواضح", "الحرام الواضح", "المشتبهات", "لا شيء مما ذكر"], "c": 2}, {"q": "امتناع الإمام مالك عن الإجابة عندما سئل عن حكم أكل خنزير البحر هو من الأمثلة على:", "a": ["الحلال الواضح", "الحرام الواضح", "المشتبهات", "لا شيء مما ذكر"], "c": 2}, {"q": "كل مما يلي يؤدي إلى فساد الجوارح وعدم استقامتها على شرع الله ما عدا:", "a": ["جهل الإنسان", "عدم معرفته بالمشتبهات", "عدم معرفته بالحلال والحرام", "إصراره على فعل الحرام"], "c": 1}, {"q": "معنى كلمة مضغة في قول الرسول «إن في الجسد مضغة» هي:", "a": ["قطعة من اللحم", "قطعة من العذاب", "قطعة من الأرض", "مكان الألم في الجسم"], "c": 0}, {"q": "واحدة من الآتية ليست من مراتب الدين:", "a": ["الإيمان", "الإحسان", "الإسلام", "التقوى"], "c": 3}, {"q": "من صور الضلال:", "a": ["الكفر", "الشرك", "النفاق", "جميع ما ذكر"], "c": 3}, {"q": "إنكار وجوب الجهاد هو من الصور على:", "a": ["إنكار ركن من أركان الإيمان", "إنكار حكم قطعي معلوم من الدين بالضرورة", "إنكار ركن من أركان الإسلام", "كفر عملي"], "c": 1}, {"q": "أي من الأفعال الآتية لا تخرج صاحبها من الإسلام:", "a": ["سب الذات الإلهية", "شتم المسلمين", "شتم أحد الرسل الكرام", "التحريض بالقرآن الكريم"], "c": 1}, {"q": "أحد الأفعال الآتية تعد من الشرك الأكبر:", "a": ["عبادة الأصنام", "الرياء", "تعليق التمائم", "جميع ما ذكر صحيح"], "c": 0}, {"q": "الأعمال التي يقصد بها الشخص مدح الناس هي:", "a": ["النفاق", "الرياء", "الكبر", "البدعة"], "c": 1}, {"q": "الشرك الأصغر في قول الرسول «إن أخوف ما أخاف عليكم الشرك الأصغر» هو:", "a": ["النفاق", "الرياء", "الكبر", "البدعة"], "c": 1}, {"q": "إظهار الإيمان وإخفاء الكفر هو:", "a": ["النفاق", "الرياء", "الكبر", "البدعة"], "c": 0}, {"q": "زعيم المنافقين هو:", "a": ["عبد الله بن أبي بن سلول", "أبو جهل", "أبو لهب", "شاس بن قيس"], "c": 0}, {"q": "من صور النفاق الاعتقادي:", "a": ["الكذب", "خيانة الأمانة", "الإخلاف بالوعود", "نشر الشائعات"], "c": 3}, {"q": "إحداث أمر يؤدي إلى تحريف الدين وتشويهه هو:", "a": ["الشرك", "الكفر", "النفاق", "البدعة السيئة"], "c": 3}, {"q": "من مظاهر تكريم الله تعالى للإنسان:", "a": ["سجود الملائكة لآدم", "خلق الإنسان في أحسن تقويم", "تكليفه بحمل الرسالة وتبليغها", "جميع ما ذكر"], "c": 3}, {"q": "واحدة من الآتية ليست من مبادئ الإسلام لتحقيق الكرامة الإنسانية:", "a": ["الحرية", "الزواج", "المساواة", "الأمن"], "c": 1}, {"q": "المبدأ الذي يضمن لك الحق في إبداء رأيك ضمن ضوابط لا تؤذي الآخرين هو:", "a": ["الحرية", "المساواة", "الأمن", "التسامح"], "c": 0}, {"q": "أن يكون للإنسان قيمة وأن يحترم لذاته هو مفهوم يشير إلى:", "a": ["الأمن", "التسامح", "الكرامة", "الاستخلاف"], "c": 2}, {"q": "من المبادئ الإسلامية التي تحقق الكرامة الإنسانية التي تشير إليها الآية «لا إكراه في الدين»:", "a": ["الحرية", "المساواة", "الأمن", "حق العمل"], "c": 0}, {"q": "حكم الزواج في الإسلام هو:", "a": ["مباح", "مندوب", "فرض عين", "فرض كفاية"], "c": 1}, {"q": "واحدة من الآتية ليست من الأمور التي تبرز الحكمة من مشروعية الزواج وهي:", "a": ["إعمار الأرض", "منح النفس السكينة والمودة", "عصمة النفس وعفتها", "توثيق الصلة بين الجيران"], "c": 3}, {"q": "من الأمور التي تبين حب النبي للسيدة خديجة:", "a": ["الإكثار من مدحها", "ذكر فضائلها", "ذكرها", "جميع ما ذكر"], "c": 3}, {"q": "من الأحكام الشرعية للخطبة:", "a": ["لا يسن للخاطبين أن ينظر أحدهما إلى الآخر", "يحرم عدول أي من الخاطبين عن الخطبة", "عدم انعقاد الزواج بالخطبة وقراءة الفاتحة", "انعقاد الزواج بالخطبة وقراءة الفاتحة"], "c": 2}, {"q": "أفضل الأعمال بعد الإيمان هي:", "a": ["الصلاة", "الزكاة", "الجهاد", "الحج"], "c": 0}, {"q": "عند إعلان رأس الدولة النفير العام فإن حكم الجهاد في هذه الحالة هو:", "a": ["فرض كفاية", "فرض عين", "مباح", "مندوب"], "c": 1}, {"q": "نوع الجهاد الذي يرشد إليه قول الرسول لحسان بن ثابت «اهجهم وجبريل معك» هو:", "a": ["الجهاد بالنفس", "الجهاد بالمال", "الجهاد بالكلمة", "لا شيء مما ذكر"], "c": 2}, {"q": "من ضوابط الجهاد المحددة التي وضعها الإسلام:", "a": ["عدم الاعتداء على الآخرين بغير وجه حق", "لا يوجد فرق بين المحاربين وغير المحاربين من الأطفال والنساء", "يجوز نقض العهود والمواثيق", "يجوز الاعتداء على البيئة وهدم المنازل"], "c": 0}, {"q": "ذروة سنام الإسلام كما ذكرها النبي هي:", "a": ["الصلاة", "الزكاة", "العدل", "الجهاد"], "c": 3}, {"q": "وقعت معركة الكرامة في الحادي والعشرين من شهر آذار عام 1968:", "a": ["نعم", "لا"], "c": 0}, {"q": "يعد عقوق الوالدين من المشتبهات:", "a": ["نعم", "لا"], "c": 1}, {"q": "ولد الصحابي النعمان بن بشير الأنصاري في السنة الثانية للبعثة:", "a": ["نعم", "لا"], "c": 1}, {"q": "سورة آل عمران سورة مكية:", "a": ["نعم", "لا"], "c": 1}, {"q": "الخطبة هي عقد بين رجل وامرأة تحل له شرعاً لتكوين أسرة:", "a": ["نعم", "لا"], "c": 1}, {"q": "فرض الجهاد بمعناه الخاص بعد الهجرة:", "a": ["نعم", "لا"], "c": 0}];
+let i=0, answers=Array(D.length).fill(null);
+function start(){document.getElementById('start').style.display='none';document.getElementById('exam').style.display='block';render();}
+function render(){
+ let x=D[i]; document.getElementById('count').textContent=`السؤال ${i+1} من ${D.length}`;
+ document.getElementById('bar').style.width=((i+1)/D.length*100)+'%';
+ document.getElementById('question').textContent=x.q;
+ document.getElementById('options').innerHTML=x.a.map((o,j)=>`<label class="opt ${answers[i]===j?'selected':''}"><input type="radio" name="o" value="${j}" ${answers[i]===j?'checked':''}>${['أ','ب','ج','د'][j]}) ${o}</label>`).join('');
+ document.querySelectorAll('.opt').forEach((el,j)=>el.onclick=()=>{answers[i]=j;document.querySelectorAll('.opt').forEach(z=>z.classList.remove('selected'));el.classList.add('selected')});
+ document.getElementById('next').textContent=i===D.length-1?'إنهاء الامتحان':'التالي';
+}
+function next(){if(answers[i]===null){alert('اختار إجابة أولاً 🙂');return} if(i===D.length-1) finish(); else {i++;render();}}
+function prev(){if(i>0){i--;render();}}
+function finish(){
+ let s=answers.reduce((n,v,k)=>n+(v===D[k].c?1:0),0);
+ let r=document.getElementById('result'); document.getElementById('exam').style.display='none';r.style.display='block';
+ let review=D.map((x,k)=>answers[k]===x.c?`<div class="good">✓ السؤال ${k+1}: صحيح</div>`:`<div class="bad">✗ السؤال ${k+1}: خطأ — الصحيح: ${['أ','ب','ج','د'][x.c]}) ${x.a[x.c]}</div>`).join('');
+ r.innerHTML=`<h2>🎉 انتهى الامتحان</h2><div class="score">${s} / ${D.length}</div><h3>النسبة: ${Math.round(s/D.length*100)}%</h3><hr><div class="review">${review}</div><br><button class="next" onclick="location.reload()">إعادة الامتحان</button>`;
+ window.scrollTo(0,0);
+}
+</script>
+</body></html>
